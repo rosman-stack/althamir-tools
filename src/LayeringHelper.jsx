@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 /* ============================================================
    LAYERING HELPER — Althamir GT
@@ -7,6 +7,7 @@ import React, { useState } from "react";
    ============================================================ */
 
 import { SHOP_URL as SITE_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "./config";
+import { track } from "./analytics";
 
 /* ---------- Datos ---------- */
 
@@ -277,6 +278,11 @@ export default function LayeringHelper() {
   const [step, setStep] = useState(0); // 0 inicio, 1 base, 2 complemento, 3 resultado
   const [baseId, setBaseId] = useState(null);
   const [compId, setCompId] = useState(null);
+
+  // Medición: fórmula de layering mostrada
+  useEffect(() => {
+    if (step === 3) track("layering_complete", { base: String(baseId), complemento: String(compId) });
+  }, [step]);
 
   const base = BASES.find((b) => b.id === baseId);
   const comp = COMPLEMENTS.find((c) => c.id === compId);

@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 /* ------------------------------------------------------------------ */
 /*  CONFIGURACIÓN – edita aquí                                         */
 /* ------------------------------------------------------------------ */
 import { SHOP_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "./config";
+import { track } from "./analytics";
 const UTM = "?utm_source=calculadora-spray&utm_medium=referral&utm_term=app&utm_campaign=costo-por-spray";
 const SPRAYS_PER_ML = 10;
 
@@ -92,6 +93,11 @@ export default function CostCalculator() {
   }, [ready, priceN, ml, sprays]);
 
   const dur = r ? durationText(r.days) : null;
+
+  // Medición: primera vez que la calculadora da un resultado en esta visita
+  useEffect(() => {
+    if (r && !window.__altCostoListo) { window.__altCostoListo = true; track("tool_complete", { tool: "costo-por-spray" }); }
+  }, [!!r]);
 
   const waMsg = r
     ? `Hola Althamir, usé la calculadora de costo por spray: un perfume de ${currency}${priceN} y ${ml} ml me da ${money(r.perSpray, currency)} por spray y dura unos ${Math.round(r.days)} días con ${sprays} sprays diarios. Tengo una consulta:`
@@ -316,6 +322,24 @@ export default function CostCalculator() {
           </section>
 
           <AdSlot className="mt-8" />
+
+          {/* Ver por categoría en la tienda */}
+          <section className="mt-8">
+            <p className="text-sm text-[#b9ab8f]">Ver perfumes árabes en la tienda:</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[["mujer", "Para mujer"], ["hombre", "Para hombre"], ["unisex", "Unisex"]].map(([c, t]) => (
+                <a
+                  key={c}
+                  href={`${SHOP_URL}/perfumes-arabes/${c}${UTM}&utm_content=categoria-${c}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-full border border-[#3a2e29] px-4 py-2 text-sm text-[#c9a14a] transition hover:border-[#c9a14a]"
+                >
+                  {t}
+                </a>
+              ))}
+            </div>
+          </section>
 
           {/* CTAs */}
           <section className="mt-8 grid gap-3">

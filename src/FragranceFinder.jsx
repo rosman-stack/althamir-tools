@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 /* ------------------------------------------------------------------ */
 /*  CONFIGURACIÓN – edita aquí                                         */
 /* ------------------------------------------------------------------ */
 import { SHOP_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "./config";
+import { track } from "./analytics";
 const UTM = "?utm_source=fragrance-finder&utm_medium=referral&utm_term=quiz&utm_campaign=perfil-olfativo";
 
 const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -661,6 +662,11 @@ export default function FragranceFinder() {
   const [exSeed, setExSeed] = useState(() => Math.floor(Math.random() * 20));
 
   const ranked = useMemo(() => (step === 4 ? recommend(answers) : []), [step, answers, run]);
+
+  // Medición: perfil que le salió a la persona (una vez por resultado)
+  useEffect(() => {
+    if (step === 4 && ranked[0]) track("quiz_complete", { perfil: String(ranked[0].id || ranked[0].name || ""), ocasion: String(answers.occasion || ""), clima: String(answers.climate || "") });
+  }, [step, run]);
   const sig = ranked[pos];
   const examples = sig ? pickExamples(sig.examples, exSeed) : [];
   const related = sig ? sig.related.map((id) => SIGNATURES.find((s) => s.id === id)).filter(Boolean) : [];
@@ -677,6 +683,16 @@ export default function FragranceFinder() {
     setRun((r) => r + 1);
     setExSeed(Math.floor(Math.random() * 20));
     setStep(0);
+  };
+
+  const compartir = async () => {
+    const url = window.location.origin + window.location.pathname + "?utm_source=compartir&utm_medium=social&utm_campaign=test-perfil";
+    const texto = `Mi perfil olfativo es ${sig ? sig.name : "único"}. Descubre el tuyo:`;
+    track("share", { method: navigator.share ? "web_share" : "whatsapp", content_type: "quiz_result", item_id: sig ? sig.id || sig.name : "" });
+    try {
+      if (navigator.share) { await navigator.share({ title: "Test de perfumes", text: texto, url }); return; }
+    } catch (_) { return; }
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto + " " + url)}`, "_blank", "noopener,noreferrer");
   };
 
   const summary = step === 4
@@ -735,7 +751,7 @@ export default function FragranceFinder() {
                 ocasión, tu clima y tu estilo.
               </p>
               <button
-                onClick={() => setStep(1)}
+                onClick={() => { track("tool_start", { tool: "test-de-perfumes" }); setStep(1); }}
                 className="mt-9 w-full rounded-full bg-[#c9a14a] px-8 py-4 text-base font-semibold text-[#17110f] shadow-lg shadow-[#c9a14a]/20 transition hover:bg-[#d8b25c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a14a] sm:w-auto"
               >
                 Encontrar mi aroma ideal
@@ -856,6 +872,31 @@ export default function FragranceFinder() {
                   Si te gusta este perfil, mira también: <span className="text-[#d9ccb2]">{related.map((r) => r.name).join(" · ")}</span>
                 </p>
               )}
+
+              {/* Ver por categoría en la tienda */}
+              <div className="mt-7">
+                <p className="text-sm text-[#b9ab8f]">Ver perfumes árabes en la tienda:</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {[["mujer", "Para mujer"], ["hombre", "Para hombre"], ["unisex", "Unisex"]].map(([c, t]) => (
+                    <a
+                      key={c}
+                      href={`${SHOP_URL}/perfumes-arabes/${c}${UTM}&utm_content=categoria-${c}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block rounded-full border border-[#3a2e29] px-4 py-2 text-sm text-[#c9a14a] transition hover:border-[#c9a14a]"
+                    >
+                      {t}
+                    </a>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={compartir}
+                  className="mt-4 text-sm text-[#c9a14a] underline-offset-4 transition hover:text-[#d8b25c] hover:underline"
+                >
+                  Compartir mi resultado
+                </button>
+              </div>
 
               {/* CTAs */}
               <div className="mt-7 grid gap-3">
