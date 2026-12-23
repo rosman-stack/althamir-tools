@@ -33,10 +33,36 @@ if (!valido) {
 
 const paginas = ["/", ...buscarPaginas(raiz).map((p) => `/${p}/`)];
 
+// Cada página lleva sus alternos de idioma (los mismos hreflang de su <head>) y, si el artículo declara
+// "dateModified" en sus datos estructurados, la fecha de última modificación. Si no hay fecha, no se inventa.
+function datosPagina(p) {
+  const archivo = resolve(raiz, p === "/" ? "index.html" : `${p.slice(1)}index.html`);
+  let html = "";
+  try { html = readFileSync(archivo, "utf8"); } catch (_) {}
+  const alternos = [];
+  for (const etiqueta of html.match(/<link[^>]*rel="alternate"[^>]*>/g) || []) {
+    const idioma = (etiqueta.match(/hreflang="([^"]+)"/) || [])[1];
+    const href = (etiqueta.match(/href="([^"]+)"/) || [])[1];
+    if (idioma && href) alternos.push([idioma, href.replace("%VITE_SITE_URL%", sitio)]);
+  }
+  const fecha = (html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/) || [])[1] || "";
+  return { alternos, fecha };
+}
+
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  paginas.map((p) => `  <url><loc>${sitio}${p}</loc></url>`).join("\n") +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+  paginas
+    .map((p) => {
+      const { alternos, fecha } = datosPagina(p);
+      return (
+        `  <url>\n    <loc>${sitio}${p}</loc>\n` +
+        (fecha ? `    <lastmod>${fecha}</lastmod>\n` : "") +
+        alternos.map(([i, h]) => `    <xhtml:link rel="alternate" hreflang="${i}" href="${h}"/>\n`).join("") +
+        `  </url>`
+      );
+    })
+    .join("\n") +
   `\n</urlset>\n`;
 
 const robots = `User-agent: *\nAllow: /\n\nSitemap: ${sitio}/sitemap.xml\n`;

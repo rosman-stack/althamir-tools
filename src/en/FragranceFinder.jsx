@@ -4,6 +4,9 @@ import React, { useMemo, useState } from "react";
 /*  CONFIGURACIÓN – edita aquí                                         */
 /* ------------------------------------------------------------------ */
 import { SHOP_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "../config";
+import { useCatalogo } from "../catalogo";
+import Disponibles from "../Disponibles";
+import OfertasForm from "../OfertasForm";
 const UTM = "?utm_source=fragrance-finder&utm_medium=referral&utm_term=quiz&utm_campaign=perfil-olfativo&utm_content=en";
 
 const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -659,6 +662,7 @@ export default function FragranceFinder() {
   const [pos, setPos] = useState(0); // 0 = firma principal, 1-2 = otras opciones
   const [run, setRun] = useState(0); // cambia al reiniciar para recalcular los desempates
   const [exSeed, setExSeed] = useState(() => Math.floor(Math.random() * 20));
+  const catalogo = useCatalogo(step === 4); // perfumes reales en stock (solo se pide al llegar al resultado)
 
   const ranked = useMemo(() => (step === 4 ? recommend(answers) : []), [step, answers, run]);
   const sig = ranked[pos];
@@ -850,6 +854,9 @@ export default function FragranceFinder() {
                 </p>
               </div>
 
+              {/* Disponibles ahora en Althamir (inventario real) */}
+              <Disponibles productos={catalogo} perfil={sig.id} lang="en" utm={UTM} />
+
               {/* Si te gusta este perfil */}
               {related.length > 0 && (
                 <p className="mt-5 text-sm text-[#b9ab8f]">
@@ -884,6 +891,9 @@ export default function FragranceFinder() {
                   Ask an Advisor on WhatsApp
                 </a>
               </div>
+
+              {/* Lista de ofertas por WhatsApp */}
+              <OfertasForm lang="en" origen="test-de-perfumes" />
 
               {/* Anuncio en resultados */}
               <AdSlot className="mt-7" />

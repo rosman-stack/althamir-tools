@@ -5,6 +5,9 @@ import React, { useEffect, useMemo, useState } from "react";
 /* ------------------------------------------------------------------ */
 import { SHOP_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "./config";
 import { track } from "./analytics";
+import { useCatalogo } from "./catalogo";
+import Precargar from "./Precargar";
+import OfertasForm from "./OfertasForm";
 const UTM = "?utm_source=calculadora-spray&utm_medium=referral&utm_term=app&utm_campaign=costo-por-spray";
 const SPRAYS_PER_ML = 10;
 
@@ -78,6 +81,7 @@ export default function CostCalculator() {
   const [customMl, setCustomMl] = useState("");
   const [sprays, setSprays] = useState(5);
   const [coffee, setCoffee] = useState("15");
+  const catalogo = useCatalogo(true); // perfumes reales de la tienda para precargar precio y tamaño
 
   const ml = size === "custom" ? num(customMl) : size;
   const priceN = num(price);
@@ -141,6 +145,14 @@ export default function CostCalculator() {
 
           {/* ENTRADAS */}
           <section className="mt-8 grid gap-5">
+            {/* Precargar un perfume real de la tienda (opcional) */}
+            <Precargar productos={catalogo} lang="es" spraysPorMl={SPRAYS_PER_ML} onPick={(o) => {
+              setCurrency("Q");
+              setPrice(String(o.price));
+              if ([5, 10, 50, 100].includes(o.ml)) setSize(o.ml);
+              else { setSize("custom"); setCustomMl(String(o.ml)); }
+            }} />
+
             {/* Precio */}
             <div className={card}>
               <label htmlFor="price" className="text-sm font-semibold">
@@ -320,6 +332,8 @@ export default function CostCalculator() {
               </div>
             )}
           </section>
+
+          <OfertasForm lang="es" origen="calculadora-spray" />
 
           <AdSlot className="mt-8" />
 
