@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 /* ------------------------------------------------------------------ */
 /*  CONFIGURACIÓN – edita aquí                                         */
@@ -7,6 +7,7 @@ import { SHOP_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "../config";
 import { useCatalogo } from "../catalogo";
 import Disponibles from "../Disponibles";
 import OfertasForm from "../OfertasForm";
+import { track } from "../analytics";
 const UTM = "?utm_source=fragrance-finder&utm_medium=referral&utm_term=quiz&utm_campaign=perfil-olfativo&utm_content=en";
 
 const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -665,6 +666,10 @@ export default function FragranceFinder() {
   const catalogo = useCatalogo(step === 4); // perfumes reales en stock (solo se pide al llegar al resultado)
 
   const ranked = useMemo(() => (step === 4 ? recommend(answers) : []), [step, answers, run]);
+  // Medición (mismos eventos que la versión en español; "idioma" permite separarlos en Analytics)
+  useEffect(() => {
+    if (step === 4 && ranked[0]) track("quiz_complete", { idioma: "en", perfil: String(ranked[0].id || ranked[0].name || ""), ocasion: String(answers.occasion || ""), clima: String(answers.climate || "") });
+  }, [step, run]);
   const sig = ranked[pos];
   const examples = sig ? pickExamples(sig.examples, exSeed) : [];
   const related = sig ? sig.related.map((id) => SIGNATURES.find((s) => s.id === id)).filter(Boolean) : [];
@@ -739,7 +744,7 @@ export default function FragranceFinder() {
                 occasion, your climate and your style.
               </p>
               <button
-                onClick={() => setStep(1)}
+                onClick={() => { track("tool_start", { idioma: "en", tool: "test-de-perfumes" }); setStep(1); }}
                 className="mt-9 w-full rounded-full bg-[#c9a14a] px-8 py-4 text-base font-semibold text-[#17110f] shadow-lg shadow-[#c9a14a]/20 transition hover:bg-[#d8b25c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a14a] sm:w-auto"
               >
                 Find my ideal scent

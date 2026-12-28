@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 /* ------------------------------------------------------------------ */
 /*  CONFIGURACIÓN – edita aquí                                         */
@@ -7,6 +7,7 @@ import { SHOP_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "../config";
 import { useCatalogo } from "../catalogo";
 import Precargar from "../Precargar";
 import OfertasForm from "../OfertasForm";
+import { track } from "../analytics";
 const UTM = "?utm_source=calculadora-spray&utm_medium=referral&utm_term=app&utm_campaign=costo-por-spray&utm_content=en";
 const SPRAYS_PER_ML = 10;
 
@@ -96,6 +97,11 @@ export default function CostCalculator() {
   }, [ready, priceN, ml, sprays]);
 
   const dur = r ? durationText(r.days) : null;
+
+  // Medición: primera vez que la calculadora da un resultado en esta visita (mismo evento que la versión en español)
+  useEffect(() => {
+    if (r && !window.__altCostoListo) { window.__altCostoListo = true; track("tool_complete", { idioma: "en", tool: "costo-por-spray" }); }
+  }, [!!r]);
 
   const waMsg = r
     ? `Hi Althamir, I used the cost-per-spray calculator: a ${currency}${priceN} perfume of ${ml} ml gives me ${money(r.perSpray, currency)} per spray and lasts about ${Math.round(r.days)} days at ${sprays} sprays a day. I have a question:`
