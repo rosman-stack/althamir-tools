@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 /* ============================================================
    LAYERING HELPER — Althamir GT
    Un solo archivo. Requiere React + Tailwind CSS.
-   Las fuentes (Cormorant Garamond y Manrope) se cargan abajo.
+   Las fuentes (Playfair Display y Jost) se cargan abajo.
    ============================================================ */
 
 import { SHOP_URL as SITE_URL, WHATSAPP_NUMBER, ADS_ENABLED } from "../config";
@@ -138,8 +138,8 @@ const COMBOS = {
 
 const GlobalStyles = () => (
   <style>{`
-    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-body { font-family: 'Manrope', system-ui, sans-serif; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'Jost', system-ui, sans-serif; }
     @keyframes lh-merge {
       0% { transform: translateX(var(--from, 0)) scale(.9); opacity: .0; }
       60% { opacity: 1; }
@@ -179,7 +179,7 @@ function AdSlot({ label = "Advertising space" }) {
 function Orb({ background, size = "h-20 w-20 sm:h-28 sm:w-28", className = "", children }) {
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full ring-1 ring-[#c9a14a]/40 shadow-[0_0_40px_-8px_rgba(201,161,74,0.45)] ${size} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full ring-1 ring-[#c9a84c]/40 shadow-[0_0_40px_-8px_rgba(201,168,76,0.45)] ${size} ${className}`}
       style={{ background }}
     >
       {children}
@@ -201,9 +201,9 @@ function Progress({ step }) {
               <span
                 className={`flex h-6 w-6 items-center justify-center rounded-full border font-body text-xs ${
                   active
-                    ? "border-[#c9a14a] bg-[#c9a14a] text-[#17110f]"
+                    ? "border-[#c9a84c] bg-[#c9a84c] text-[#060d08]"
                     : done
-                    ? "border-[#c9a14a]/60 text-[#c9a14a]"
+                    ? "border-[#c9a84c]/60 text-[#c9a84c]"
                     : "border-white/20 text-white/40"
                 }`}
               >
@@ -227,10 +227,10 @@ function OptionCard({ option, selected, onSelect }) {
       type="button"
       onClick={() => onSelect(option.id)}
       aria-pressed={selected}
-      className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a14a] ${
+      className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] ${
         selected
-          ? "border-[#c9a14a] bg-[#c9a14a]/10"
-          : "border-white/10 bg-white/[0.03] hover:border-[#c9a14a]/50"
+          ? "border-[#c9a84c] bg-[#c9a84c]/10"
+          : "border-white/10 bg-white/[0.03] hover:border-[#c9a84c]/50"
       }`}
     >
       <Orb background={option.orb} size="h-14 w-14" />
@@ -240,12 +240,12 @@ function OptionCard({ option, selected, onSelect }) {
       </span>
       <span
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-          selected ? "border-[#c9a14a] bg-[#c9a14a]" : "border-white/25"
+          selected ? "border-[#c9a84c] bg-[#c9a84c]" : "border-white/25"
         }`}
         aria-hidden="true"
       >
         {selected && (
-          <svg viewBox="0 0 12 12" className="h-3 w-3 text-[#17110f]" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg viewBox="0 0 12 12" className="h-3 w-3 text-[#060d08]" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M2.5 6.5l2.5 2.5 4.5-5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}
@@ -257,7 +257,7 @@ function OptionCard({ option, selected, onSelect }) {
 const PrimaryBtn = ({ children, className = "", ...props }) => (
   <button
     {...props}
-    className={`font-body rounded-full bg-[#c9a14a] px-7 py-3.5 text-sm font-semibold text-[#17110f] transition hover:bg-[#d8b25c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a14a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17110f] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#c9a14a] ${className}`}
+    className={`font-body rounded-full bg-[#c9a84c] px-7 py-3.5 text-sm font-semibold text-[#060d08] transition hover:bg-[#e8c97a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060d08] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#c9a84c] ${className}`}
   >
     {children}
   </button>
@@ -266,7 +266,7 @@ const PrimaryBtn = ({ children, className = "", ...props }) => (
 const GhostBtn = ({ children, className = "", ...props }) => (
   <button
     {...props}
-    className={`font-body rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white/80 transition hover:border-[#c9a14a]/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a14a] ${className}`}
+    className={`font-body rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white/80 transition hover:border-[#c9a84c]/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] ${className}`}
   >
     {children}
   </button>
@@ -312,7 +312,7 @@ export default function LayeringHelper() {
       : `https://wa.me/${WHATSAPP_NUMBER}`;
 
   return (
-    <div className="font-body min-h-screen bg-[#17110f] text-white antialiased">
+    <div className="font-body min-h-screen bg-[#060d08] text-white antialiased">
       <GlobalStyles />
 
       {/* Fondo sutil */}
@@ -320,7 +320,7 @@ export default function LayeringHelper() {
         className="pointer-events-none fixed inset-0"
         style={{
           background:
-            "radial-gradient(60% 40% at 50% 0%, rgba(201,161,74,0.10), transparent 70%), radial-gradient(40% 30% at 100% 100%, rgba(201,161,74,0.05), transparent 70%)",
+            "radial-gradient(60% 40% at 50% 0%, rgba(201,168,76,0.10), transparent 70%), radial-gradient(40% 30% at 100% 100%, rgba(201,168,76,0.05), transparent 70%)",
         }}
         aria-hidden="true"
       />
@@ -328,7 +328,7 @@ export default function LayeringHelper() {
       <div className="relative mx-auto flex min-h-screen max-w-xl flex-col px-5 pb-10 pt-6">
         {/* Cabecera */}
         <header className="mb-8 flex items-center justify-between">
-          <button onClick={reset} className="font-display text-xl font-semibold tracking-wide text-[#c9a14a]" aria-label="Back to start">
+          <button onClick={reset} className="font-display text-xl font-semibold tracking-wide text-[#c9a84c]" aria-label="Back to start">
             Althamir
           </button>
           {step > 0 && step < 3 && (
@@ -413,20 +413,20 @@ export default function LayeringHelper() {
                   <Orb background={base.orb} />
                   <span className="mt-2 text-center text-xs text-white/60">{base.name}</span>
                 </div>
-                <span className="font-display mt-6 text-3xl text-[#c9a14a] sm:mt-9">+</span>
+                <span className="font-display mt-6 text-3xl text-[#c9a84c] sm:mt-9">+</span>
                 <div className="lh-right flex w-20 flex-col items-center sm:w-28">
                   <Orb background={comp.orb} />
                   <span className="mt-2 text-center text-xs text-white/60">{comp.name}</span>
                 </div>
-                <span className="font-display mt-6 text-3xl text-[#c9a14a] sm:mt-9">=</span>
+                <span className="font-display mt-6 text-3xl text-[#c9a84c] sm:mt-9">=</span>
                 <div className="lh-result flex w-20 flex-col items-center sm:w-28">
                   <Orb
-                    background={`conic-gradient(from 200deg, #c9a14a, #17110f 35%, #c9a14a 55%, #3a2a1a 80%, #c9a14a)`}
-                    className="!ring-2 !ring-[#c9a14a]"
+                    background={`conic-gradient(from 200deg, #c9a84c, #060d08 35%, #c9a84c 55%, #3a2a1a 80%, #c9a84c)`}
+                    className="!ring-2 !ring-[#c9a84c]"
                   >
                     <span className="font-display text-2xl text-white sm:text-3xl">✦</span>
                   </Orb>
-                  <span className="mt-2 text-center text-xs text-[#c9a14a]">Your blend</span>
+                  <span className="mt-2 text-center text-xs text-[#c9a84c]">Your blend</span>
                 </div>
               </div>
 
@@ -439,13 +439,13 @@ export default function LayeringHelper() {
 
               {/* Why it works */}
               <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <h3 className="font-display text-xl font-semibold text-[#c9a14a]">Why it works</h3>
+                <h3 className="font-display text-xl font-semibold text-[#c9a84c]">Why it works</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/75">{combo.why}</p>
               </div>
 
               {/* Proporción */}
-              <div className="mt-4 rounded-2xl border border-[#c9a14a]/30 bg-[#c9a14a]/[0.06] p-5">
-                <h3 className="font-display text-xl font-semibold text-[#c9a14a]">How to apply it</h3>
+              <div className="mt-4 rounded-2xl border border-[#c9a84c]/30 bg-[#c9a84c]/[0.06] p-5">
+                <h3 className="font-display text-xl font-semibold text-[#c9a84c]">How to apply it</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/80">{combo.ratio}</p>
                 <p className="mt-2 text-xs text-white/45">
                   Apply the base first on moisturized skin and let it settle for a minute before the accent.
@@ -462,7 +462,7 @@ export default function LayeringHelper() {
                   href={shopUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-body rounded-full bg-[#c9a14a] px-6 py-4 text-center text-sm font-semibold text-[#17110f] transition hover:bg-[#d8b25c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a14a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17110f]"
+                  className="font-body rounded-full bg-[#c9a84c] px-6 py-4 text-center text-sm font-semibold text-[#060d08] transition hover:bg-[#e8c97a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#060d08]"
                 >
                   Buy a Decant Kit for this Layering at Althamir
                 </a>
@@ -470,7 +470,7 @@ export default function LayeringHelper() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-body rounded-full border border-[#c9a14a]/60 px-6 py-4 text-center text-sm font-semibold text-[#c9a14a] transition hover:bg-[#c9a14a]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a14a]"
+                  className="font-body rounded-full border border-[#c9a84c]/60 px-6 py-4 text-center text-sm font-semibold text-[#c9a84c] transition hover:bg-[#c9a84c]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"
                 >
                   Get a quote for this combo on WhatsApp
                 </a>

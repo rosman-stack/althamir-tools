@@ -64,9 +64,9 @@ function AdSlot({ className = "" }) {
   return (
     <aside
       aria-label="Espacio para anuncio"
-      className={`flex min-h-[72px] items-center justify-center rounded-xl border border-dashed border-[#4a3b34] bg-[#1d1613] text-center ${className}`}
+      className={`flex min-h-[72px] items-center justify-center rounded-xl border border-dashed border-[#544b23] bg-[#0a1410] text-center ${className}`}
     >
-      <span className="text-xs text-[#8a7d66]">Espacio para Anuncio</span>
+      <span className="text-xs text-[#878572]">Espacio para Anuncio</span>
     </aside>
   );
 }
@@ -108,14 +108,14 @@ export default function CostCalculator() {
     : "Hola Althamir, usé la calculadora de costo por spray y tengo una consulta:";
 
   const field =
-    "w-full rounded-xl border border-[#3a2e29] bg-[#17110f] px-4 py-3 text-lg text-[#efe6d2] placeholder-[#6d6250] outline-none transition focus:border-[#c9a14a] focus-visible:ring-2 focus-visible:ring-[#c9a14a]/40";
-  const card = "rounded-2xl border border-[#3a2e29] bg-[#211916] p-5";
+    "w-full rounded-xl border border-[#373319] bg-[#060d08] px-4 py-3 text-lg text-[#f0e6c8] placeholder-[#6d6250] outline-none transition focus:border-[#c9a84c] focus-visible:ring-2 focus-visible:ring-[#c9a84c]/40";
+  const card = "rounded-2xl border border-[#373319] bg-[#0f1a14] p-5";
 
   return (
-    <div className="min-h-screen bg-[#17110f] text-[#efe6d2] antialiased">
+    <div className="min-h-screen bg-[#060d08] text-[#f0e6c8] antialiased">
       <style>{`
-        .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
-        .font-body { font-family: 'Manrope', system-ui, sans-serif; }
+        .font-display { font-family: 'Playfair Display', Georgia, serif; }
+        .font-body { font-family: 'Jost', system-ui, sans-serif; }
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
         input[type=range] { height: 28px; }
@@ -125,11 +125,11 @@ export default function CostCalculator() {
         className="font-body mx-auto flex min-h-screen w-full max-w-xl flex-col px-5 pb-10 pt-6"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,161,74,.16), transparent 70%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,.16), transparent 70%)",
         }}
       >
         <header>
-          <span className="font-display text-xl font-semibold tracking-wide text-[#c9a14a]">Althamir</span>
+          <span className="font-display text-xl font-semibold tracking-wide text-[#c9a84c]">Althamir</span>
         </header>
 
         <AdSlot className="mt-4" />
@@ -138,7 +138,7 @@ export default function CostCalculator() {
           <h1 className="font-display text-5xl font-semibold leading-[1.05]">
             ¿Cuánto cuesta cada spray?
           </h1>
-          <p className="mt-4 text-[#b9ab8f]">
+          <p className="mt-4 text-[#b4b09a]">
             Calcula el costo real de oler bien: por spray, por día y cuánto te dura el frasco. Se
             calcula con 10 sprays por mililitro.
           </p>
@@ -159,14 +159,14 @@ export default function CostCalculator() {
                 Precio del perfume o decant
               </label>
               <div className="mt-3 flex gap-3">
-                <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#3a2e29]" role="group" aria-label="Moneda">
+                <div className="flex shrink-0 overflow-hidden rounded-xl border border-[#373319]" role="group" aria-label="Moneda">
                   {CURRENCIES.map((c) => (
                     <button
                       key={c}
                       onClick={() => setCurrency(c)}
                       aria-pressed={currency === c}
-                      className={`px-3.5 py-3 text-base font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a] ${
-                        currency === c ? "bg-[#c9a14a] text-[#17110f]" : "bg-[#17110f] text-[#b9ab8f] hover:text-[#efe6d2]"
+                      className={`px-3.5 py-3 text-base font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c] ${
+                        currency === c ? "bg-[#c9a84c] text-[#060d08]" : "bg-[#060d08] text-[#b4b09a] hover:text-[#f0e6c8]"
                       }`}
                     >
                       {c}
@@ -185,7 +185,7 @@ export default function CostCalculator() {
                   className={field}
                 />
               </div>
-              <p className="mt-2 text-xs text-[#8a7d66]">¿Otra moneda? Usa cualquiera de las tres; el cálculo es el mismo.</p>
+              <p className="mt-2 text-xs text-[#878572]">¿Otra moneda? Usa cualquiera de las tres; el cálculo es el mismo.</p>
             </div>
 
             {/* Tamaño */}
@@ -197,10 +197,10 @@ export default function CostCalculator() {
                     key={s.ml}
                     onClick={() => setSize(s.ml)}
                     aria-pressed={size === s.ml}
-                    className={`rounded-xl border px-3 py-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a] ${
+                    className={`rounded-xl border px-3 py-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c] ${
                       size === s.ml
-                        ? "border-[#c9a14a] bg-[#c9a14a]/10 text-[#efe6d2]"
-                        : "border-[#3a2e29] bg-[#17110f] text-[#b9ab8f] hover:border-[#c9a14a]/60"
+                        ? "border-[#c9a84c] bg-[#c9a84c]/10 text-[#f0e6c8]"
+                        : "border-[#373319] bg-[#060d08] text-[#b4b09a] hover:border-[#c9a84c]/60"
                     }`}
                   >
                     {s.label}
@@ -209,10 +209,10 @@ export default function CostCalculator() {
                 <button
                   onClick={() => setSize("custom")}
                   aria-pressed={size === "custom"}
-                  className={`col-span-2 rounded-xl border px-3 py-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a] ${
+                  className={`col-span-2 rounded-xl border px-3 py-3 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c] ${
                     size === "custom"
-                      ? "border-[#c9a14a] bg-[#c9a14a]/10 text-[#efe6d2]"
-                      : "border-[#3a2e29] bg-[#17110f] text-[#b9ab8f] hover:border-[#c9a14a]/60"
+                      ? "border-[#c9a84c] bg-[#c9a84c]/10 text-[#f0e6c8]"
+                      : "border-[#373319] bg-[#060d08] text-[#b4b09a] hover:border-[#c9a84c]/60"
                   }`}
                 >
                   Otro tamaño
@@ -231,7 +231,7 @@ export default function CostCalculator() {
                     onChange={(e) => setCustomMl(e.target.value)}
                     className={field}
                   />
-                  <span className="text-[#b9ab8f]">ml</span>
+                  <span className="text-[#b4b09a]">ml</span>
                 </div>
               )}
             </div>
@@ -242,7 +242,7 @@ export default function CostCalculator() {
                 <label htmlFor="sprays" className="text-sm font-semibold">
                   Sprays al día
                 </label>
-                <span className="font-display text-4xl font-semibold text-[#c9a14a]">{sprays}</span>
+                <span className="font-display text-4xl font-semibold text-[#c9a84c]">{sprays}</span>
               </div>
               <input
                 id="sprays"
@@ -252,7 +252,7 @@ export default function CostCalculator() {
                 step="1"
                 value={sprays}
                 onChange={(e) => setSprays(Number(e.target.value))}
-                className="mt-3 w-full accent-[#c9a14a]"
+                className="mt-3 w-full accent-[#c9a84c]"
               />
               <div className="mt-3 flex gap-2">
                 {QUICK_SPRAYS.map((n) => (
@@ -260,10 +260,10 @@ export default function CostCalculator() {
                     key={n}
                     onClick={() => setSprays(n)}
                     aria-pressed={sprays === n}
-                    className={`flex-1 rounded-lg border py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a] ${
+                    className={`flex-1 rounded-lg border py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c] ${
                       sprays === n
-                        ? "border-[#c9a14a] bg-[#c9a14a]/10 text-[#efe6d2]"
-                        : "border-[#3a2e29] bg-[#17110f] text-[#b9ab8f] hover:border-[#c9a14a]/60"
+                        ? "border-[#c9a84c] bg-[#c9a84c]/10 text-[#f0e6c8]"
+                        : "border-[#373319] bg-[#060d08] text-[#b4b09a] hover:border-[#c9a84c]/60"
                     }`}
                   >
                     {n}
@@ -278,45 +278,45 @@ export default function CostCalculator() {
             <h2 className="font-display text-3xl font-semibold">Tu resultado</h2>
 
             {!r ? (
-              <div className={`${card} mt-4 text-[#b9ab8f]`}>
+              <div className={`${card} mt-4 text-[#b4b09a]`}>
                 Escribe el precio y elige el tamaño para ver cuánto te cuesta cada spray.
               </div>
             ) : (
               <div className="mt-4 grid gap-4">
-                <div className="rounded-2xl border border-[#c9a14a] bg-[#c9a14a]/10 p-6">
-                  <p className="text-sm text-[#b9ab8f]">Costo por spray</p>
-                  <p className="font-display mt-1 text-6xl font-semibold leading-none text-[#c9a14a]">
+                <div className="rounded-2xl border border-[#c9a84c] bg-[#c9a84c]/10 p-6">
+                  <p className="text-sm text-[#b4b09a]">Costo por spray</p>
+                  <p className="font-display mt-1 text-6xl font-semibold leading-none text-[#c9a84c]">
                     {money(r.perSpray, currency)}
                   </p>
-                  <p className="mt-3 text-sm text-[#b9ab8f]">
+                  <p className="mt-3 text-sm text-[#b4b09a]">
                     {r.total.toLocaleString("es-GT")} sprays en {ml} ml
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className={card}>
-                    <p className="text-sm text-[#b9ab8f]">Costo diario</p>
+                    <p className="text-sm text-[#b4b09a]">Costo diario</p>
                     <p className="font-display mt-1 text-3xl font-semibold">{money(r.daily, currency)}</p>
-                    <p className="mt-1 text-xs text-[#8a7d66]">≈ {money(r.monthly, currency)} al mes</p>
+                    <p className="mt-1 text-xs text-[#878572]">≈ {money(r.monthly, currency)} al mes</p>
                   </div>
                   <div className={card}>
-                    <p className="text-sm text-[#b9ab8f]">Te dura</p>
+                    <p className="text-sm text-[#b4b09a]">Te dura</p>
                     <p className="font-display mt-1 text-3xl font-semibold">
                       {dur.big} <span className="text-xl">{dur.unit}</span>
                     </p>
-                    <p className="mt-1 text-xs text-[#8a7d66]">≈ {Math.round(r.days)} días</p>
+                    <p className="mt-1 text-xs text-[#878572]">≈ {Math.round(r.days)} días</p>
                   </div>
                 </div>
 
                 <div className={card}>
-                  <p className="text-sm leading-relaxed text-[#d9ccb2]">
+                  <p className="text-sm leading-relaxed text-[#c1bba2]">
                     {compareMessage(r.daily, num(coffee), currency)}
                   </p>
                   <div className="mt-4 flex items-center gap-3">
-                    <label htmlFor="coffee" className="text-xs text-[#8a7d66]">
+                    <label htmlFor="coffee" className="text-xs text-[#878572]">
                       Precio de un café donde vives
                     </label>
-                    <span className="text-[#b9ab8f]">{currency}</span>
+                    <span className="text-[#b4b09a]">{currency}</span>
                     <input
                       id="coffee"
                       type="number"
@@ -325,7 +325,7 @@ export default function CostCalculator() {
                       step="any"
                       value={coffee}
                       onChange={(e) => setCoffee(e.target.value)}
-                      className="w-24 rounded-lg border border-[#3a2e29] bg-[#17110f] px-3 py-2 text-sm outline-none focus:border-[#c9a14a]"
+                      className="w-24 rounded-lg border border-[#373319] bg-[#060d08] px-3 py-2 text-sm outline-none focus:border-[#c9a84c]"
                     />
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export default function CostCalculator() {
 
           {/* Ver por categoría en la tienda */}
           <section className="mt-8">
-            <p className="text-sm text-[#b9ab8f]">Ver perfumes árabes en la tienda:</p>
+            <p className="text-sm text-[#b4b09a]">Ver perfumes árabes en la tienda:</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {[["mujer", "Para mujer"], ["hombre", "Para hombre"], ["unisex", "Unisex"]].map(([c, t]) => (
                 <a
@@ -347,7 +347,7 @@ export default function CostCalculator() {
                   href={`${SHOP_URL}/perfumes-arabes/${c}${UTM}&utm_content=categoria-${c}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block rounded-full border border-[#3a2e29] px-4 py-2 text-sm text-[#c9a14a] transition hover:border-[#c9a14a]"
+                  className="inline-block rounded-full border border-[#373319] px-4 py-2 text-sm text-[#c9a84c] transition hover:border-[#c9a84c]"
                 >
                   {t}
                 </a>
@@ -361,7 +361,7 @@ export default function CostCalculator() {
               href={`${SHOP_URL}${UTM}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#c9a14a] px-6 py-4 text-center text-base font-semibold text-[#17110f] shadow-lg shadow-[#c9a14a]/20 transition hover:bg-[#d8b25c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a14a]"
+              className="rounded-full bg-[#c9a84c] px-6 py-4 text-center text-base font-semibold text-[#060d08] shadow-lg shadow-[#c9a84c]/20 transition hover:bg-[#e8c97a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a84c]"
             >
               Explora nuevos decants en Althamir
             </a>
@@ -375,7 +375,7 @@ export default function CostCalculator() {
             </a>
           </section>
 
-          <p className="mt-6 text-center text-xs text-[#8a7d66]">
+          <p className="mt-6 text-center text-xs text-[#878572]">
             Valores aproximados. La cantidad real por spray varía según el atomizador.
           </p>
         </main>

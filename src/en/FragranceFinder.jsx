@@ -647,9 +647,9 @@ function AdSlot({ className = "" }) {
   return (
     <aside
       aria-label="Ad space"
-      className={`flex min-h-[72px] items-center justify-center rounded-xl border border-dashed border-[#4a3b34] bg-[#1d1613] text-center ${className}`}
+      className={`flex min-h-[72px] items-center justify-center rounded-xl border border-dashed border-[#544b23] bg-[#0a1410] text-center ${className}`}
     >
-      <span className="text-xs text-[#8a7d66]">Ad Space</span>
+      <span className="text-xs text-[#878572]">Ad Space</span>
     </aside>
   );
 }
@@ -700,10 +700,10 @@ export default function FragranceFinder() {
     : "";
 
   return (
-    <div className="min-h-screen bg-[#17110f] text-[#efe6d2] antialiased">
+    <div className="min-h-screen bg-[#060d08] text-[#f0e6c8] antialiased">
       <style>{`
-        .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
-        .font-body { font-family: 'Manrope', system-ui, sans-serif; }
+        .font-display { font-family: 'Playfair Display', Georgia, serif; }
+        .font-body { font-family: 'Jost', system-ui, sans-serif; }
         @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
         .rise { animation: rise .35s ease-out both; }
         @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
@@ -713,16 +713,16 @@ export default function FragranceFinder() {
         className="font-body mx-auto flex min-h-screen w-full max-w-xl flex-col px-5 pb-10 pt-6"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,161,74,.16), transparent 70%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,.16), transparent 70%)",
         }}
       >
         {/* Cabecera */}
         <header className="flex items-center justify-between">
-          <span className="font-display text-xl font-semibold tracking-wide text-[#c9a14a]">Althamir</span>
+          <span className="font-display text-xl font-semibold tracking-wide text-[#c9a84c]">Althamir</span>
           {current && (
             <button
               onClick={() => setStep((s) => s - 1)}
-              className="rounded-full px-3 py-1.5 text-sm text-[#b9ab8f] transition hover:text-[#efe6d2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a]"
+              className="rounded-full px-3 py-1.5 text-sm text-[#b4b09a] transition hover:text-[#f0e6c8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c]"
             >
               ← Back
             </button>
@@ -739,13 +739,13 @@ export default function FragranceFinder() {
               <h1 className="font-display text-5xl font-semibold leading-[1.05] sm:text-6xl">
                 Discover your signature scent
               </h1>
-              <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-[#b9ab8f]">
+              <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-[#b4b09a]">
                 Answer three quick questions and we'll tell you which fragrance profile best fits your
                 occasion, your climate and your style.
               </p>
               <button
                 onClick={() => { track("tool_start", { idioma: "en", tool: "test-de-perfumes" }); setStep(1); }}
-                className="mt-9 w-full rounded-full bg-[#c9a14a] px-8 py-4 text-base font-semibold text-[#17110f] shadow-lg shadow-[#c9a14a]/20 transition hover:bg-[#d8b25c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a14a] sm:w-auto"
+                className="mt-9 w-full rounded-full bg-[#c9a84c] px-8 py-4 text-base font-semibold text-[#060d08] shadow-lg shadow-[#c9a84c]/20 transition hover:bg-[#e8c97a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a84c] sm:w-auto"
               >
                 Find my ideal scent
               </button>
@@ -765,14 +765,14 @@ export default function FragranceFinder() {
                 {[1, 2, 3].map((n) => (
                   <span
                     key={n}
-                    className={`h-1 flex-1 rounded-full transition-colors ${n <= step ? "bg-[#c9a14a]" : "bg-[#3a2e29]"}`}
+                    className={`h-1 flex-1 rounded-full transition-colors ${n <= step ? "bg-[#c9a84c]" : "bg-[#373319]"}`}
                   />
                 ))}
-                <span className="text-xs text-[#b9ab8f]">{step} of 3</span>
+                <span className="text-xs text-[#b4b09a]">{step} of 3</span>
               </div>
 
               <h2 className="font-display text-4xl font-semibold leading-tight">{current.title}</h2>
-              <p className="mt-2 text-[#b9ab8f]">{current.hint}</p>
+              <p className="mt-2 text-[#b4b09a]">{current.hint}</p>
 
               <div className="mt-7 grid gap-3">
                 {current.options.map((o) => {
@@ -781,14 +781,14 @@ export default function FragranceFinder() {
                     <button
                       key={o.value}
                       onClick={() => choose(current.key, o.value)}
-                      className={`rounded-2xl border px-5 py-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a] ${
+                      className={`rounded-2xl border px-5 py-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c] ${
                         selected
-                          ? "border-[#c9a14a] bg-[#c9a14a]/10"
-                          : "border-[#3a2e29] bg-[#211916] hover:border-[#c9a14a]/60"
+                          ? "border-[#c9a84c] bg-[#c9a84c]/10"
+                          : "border-[#373319] bg-[#0f1a14] hover:border-[#c9a84c]/60"
                       }`}
                     >
                       <span className="block text-lg font-semibold">{o.label}</span>
-                      <span className="mt-0.5 block text-sm text-[#b9ab8f]">{o.sub}</span>
+                      <span className="mt-0.5 block text-sm text-[#b4b09a]">{o.sub}</span>
                     </button>
                   );
                 })}
@@ -799,29 +799,29 @@ export default function FragranceFinder() {
           {/* RESULTADO */}
           {step === 4 && sig && (
             <section key={sig.id} className="rise">
-              <p className="text-sm text-[#b9ab8f]">
+              <p className="text-sm text-[#b4b09a]">
                 {pos === 0 ? "Your ideal signature scent" : "Another option for you"}
               </p>
               <h2 className="font-display mt-1 text-4xl font-semibold leading-tight sm:text-5xl">
                 {sig.name}
               </h2>
-              <p className="mt-2 font-display text-xl italic text-[#c9a14a]">{sig.tagline}</p>
+              <p className="mt-2 font-display text-xl italic text-[#c9a84c]">{sig.tagline}</p>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#d9ccb2]">
+              <p className="mt-4 text-sm leading-relaxed text-[#c1bba2]">
                 For {summary}, this signature is a match because it {sig.why}.
               </p>
 
               {/* Notas */}
-              <div className="mt-6 rounded-2xl border border-[#3a2e29] bg-[#211916] p-5">
-                <p className="text-sm font-medium text-[#c9a14a]">{sig.family}</p>
+              <div className="mt-6 rounded-2xl border border-[#373319] bg-[#0f1a14] p-5">
+                <p className="text-sm font-medium text-[#c9a84c]">{sig.family}</p>
                 <dl className="mt-3 grid gap-3 text-sm">
                   {[
                     ["Top", sig.notes.top],
                     ["Heart", sig.notes.heart],
                     ["Base", sig.notes.base],
                   ].map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-3 border-t border-[#3a2e29] pt-3 first:border-0 first:pt-0">
-                      <dt className="text-[#b9ab8f]">{k}</dt>
+                    <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-3 border-t border-[#373319] pt-3 first:border-0 first:pt-0">
+                      <dt className="text-[#b4b09a]">{k}</dt>
                       <dd>{v}</dd>
                     </div>
                   ))}
@@ -830,9 +830,9 @@ export default function FragranceFinder() {
 
               {/* Cómo llevarlo */}
               {sig.tip && (
-                <div className="mt-5 rounded-2xl border border-[#3a2e29] bg-[#211916] p-5">
-                  <h3 className="text-sm font-semibold text-[#c9a14a]">How to wear it</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#d9ccb2]">{sig.tip}</p>
+                <div className="mt-5 rounded-2xl border border-[#373319] bg-[#0f1a14] p-5">
+                  <h3 className="text-sm font-semibold text-[#c9a84c]">How to wear it</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#c1bba2]">{sig.tip}</p>
                 </div>
               )}
 
@@ -841,7 +841,7 @@ export default function FragranceFinder() {
                 <h3 className="text-sm font-semibold">Popular examples of this profile</h3>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {examples.map((e) => (
-                    <li key={e} className="rounded-full border border-[#3a2e29] px-3 py-1.5 text-sm text-[#d9ccb2]">
+                    <li key={e} className="rounded-full border border-[#373319] px-3 py-1.5 text-sm text-[#c1bba2]">
                       {e}
                     </li>
                   ))}
@@ -849,12 +849,12 @@ export default function FragranceFinder() {
                 {sig.examples.length > 4 && (
                   <button
                     onClick={() => setExSeed((n) => n + 1)}
-                    className="mt-3 text-sm text-[#c9a14a] underline-offset-4 transition hover:text-[#d8b25c] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a]"
+                    className="mt-3 text-sm text-[#c9a84c] underline-offset-4 transition hover:text-[#e8c97a] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c]"
                   >
                     See other examples
                   </button>
                 )}
-                <p className="mt-2 text-xs text-[#8a7d66]">
+                <p className="mt-2 text-xs text-[#878572]">
                   For informational reference only. It does not indicate stock availability.
                 </p>
               </div>
@@ -864,8 +864,8 @@ export default function FragranceFinder() {
 
               {/* Si te gusta este perfil */}
               {related.length > 0 && (
-                <p className="mt-5 text-sm text-[#b9ab8f]">
-                  If you like this profile, also look at: <span className="text-[#d9ccb2]">{related.map((r) => r.name).join(" · ")}</span>
+                <p className="mt-5 text-sm text-[#b4b09a]">
+                  If you like this profile, also look at: <span className="text-[#c1bba2]">{related.map((r) => r.name).join(" · ")}</span>
                 </p>
               )}
 
@@ -875,7 +875,7 @@ export default function FragranceFinder() {
                   href={`${SHOP_URL}${UTM}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[#c9a14a] px-6 py-4 text-center text-base font-semibold text-[#17110f] shadow-lg shadow-[#c9a14a]/20 transition hover:bg-[#d8b25c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a14a]"
+                  className="rounded-full bg-[#c9a84c] px-6 py-4 text-center text-base font-semibold text-[#060d08] shadow-lg shadow-[#c9a84c]/20 transition hover:bg-[#e8c97a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9a84c]"
                 >
                   See Available Decants at Althamir
                 </a>
@@ -883,7 +883,7 @@ export default function FragranceFinder() {
                   href={waLink(shopMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center text-sm text-[#b9ab8f] underline-offset-4 transition hover:text-[#efe6d2] hover:underline"
+                  className="text-center text-sm text-[#b4b09a] underline-offset-4 transition hover:text-[#f0e6c8] hover:underline"
                 >
                   I'd rather have the options shown to me on WhatsApp
                 </a>
@@ -913,9 +913,9 @@ export default function FragranceFinder() {
                         setPos(i);
                         if (typeof window !== "undefined" && window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      className="mt-6 w-full rounded-2xl border border-[#3a2e29] bg-[#211916] px-5 py-4 text-left transition hover:border-[#c9a14a]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a]"
+                      className="mt-6 w-full rounded-2xl border border-[#373319] bg-[#0f1a14] px-5 py-4 text-left transition hover:border-[#c9a84c]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c]"
                     >
-                      <span className="block text-xs text-[#b9ab8f]">
+                      <span className="block text-xs text-[#b4b09a]">
                         {i === 0 ? "Back to your main signature" : "You might also like"}
                       </span>
                       <span className="font-display mt-0.5 block text-xl font-semibold">{r.name}</span>
@@ -925,7 +925,7 @@ export default function FragranceFinder() {
               )}
               <button
                 onClick={restart}
-                className="mt-3 w-full rounded-full px-6 py-3.5 font-medium text-[#b9ab8f] transition hover:text-[#efe6d2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a14a]"
+                className="mt-3 w-full rounded-full px-6 py-3.5 font-medium text-[#b4b09a] transition hover:text-[#f0e6c8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a84c]"
               >
                 Restart the quiz
               </button>

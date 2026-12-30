@@ -2,11 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Las fuentes (Cormorant Garamond y Manrope) se cargan con <link> en el <head>
+/* Las fuentes (Playfair Display y Jost) se cargan con <link> en el <head>
    de cada página: es más rápido que un @import dentro del CSS. */
 .font-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
+  /* Playfair pesa más que Cormorant: los títulos van en peso medio, como en la tienda */
+  font-weight: 500;
 }
 .font-body {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Jost', system-ui, sans-serif;
 }

@@ -35,24 +35,24 @@ export default function Disponibles({ productos, perfil, lang = "es", utm = "" }
   return (
     <div className="mt-6" aria-label={t.titulo}>
       <h3 className="text-sm font-semibold">{t.titulo}</h3>
-      <p className="mt-1 text-xs text-[#8a7d66]">{t.sub}</p>
+      <p className="mt-1 text-xs text-[#878572]">{t.sub}</p>
       <ul className="mt-3 grid gap-3">
         {lista.map((p) => {
           const nombre = `${p.marca ? p.marca.split(" · ")[0] + " " : ""}${p.nombre}`.trim();
           const precios = [p.ml5 && `${t.decant} 5 ml ${precioQ(p.ml5)}`, p.ml10 && `10 ml ${precioQ(p.ml10)}`].filter(Boolean).join(" · ");
           return (
-            <li key={p.url} className="flex gap-3 rounded-2xl border border-[#3a2e29] bg-[#211916] p-3">
+            <li key={p.url} className="flex gap-3 rounded-2xl border border-[#373319] bg-[#0f1a14] p-3">
               {p.imagen && (
                 <img src={p.imagen} alt="" width="56" height="56" loading="lazy" decoding="async"
-                  className="h-14 w-14 shrink-0 rounded-lg bg-[#17110f] object-cover" />
+                  className="h-14 w-14 shrink-0 rounded-lg bg-[#060d08] object-cover" />
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-[#efe6d2]">{nombre}</p>
-                <p className="mt-0.5 text-xs text-[#d9ccb2]">{precios}</p>
-                {p.botella && <p className="mt-0.5 text-xs text-[#8a7d66]">{t.botella}</p>}
+                <p className="truncate text-sm font-semibold text-[#f0e6c8]">{nombre}</p>
+                <p className="mt-0.5 text-xs text-[#c1bba2]">{precios}</p>
+                {p.botella && <p className="mt-0.5 text-xs text-[#878572]">{t.botella}</p>}
                 <div className="mt-2 flex flex-wrap gap-2">
                   <a href={enlaceTienda(p.url, utm, `disponible-${perfil}`)} target="_blank" rel="noopener noreferrer"
-                    className="rounded-full border border-[#3a2e29] px-3 py-1.5 text-xs text-[#c9a14a] transition hover:border-[#c9a14a]">
+                    className="rounded-full border border-[#373319] px-3 py-1.5 text-xs text-[#c9a84c] transition hover:border-[#c9a84c]">
                     {t.ver}
                   </a>
                   <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.msg(nombre))}`} target="_blank" rel="noopener noreferrer"

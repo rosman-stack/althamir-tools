@@ -36,14 +36,14 @@ const EXTRA_ANUNCIOS = ", ad_storage: est, ad_user_data: est, ad_personalization
 const bannerCookies = (anuncios) => String.raw`
     <!-- Aviso de cookies -->
     <style>
-      #alt-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:640px;margin:0 auto;background:#211916;color:#efe6d2;border:1px solid #3a2e29;border-radius:16px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.5);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-      #alt-ck p{margin:0 0 12px;color:#b9ab8f}
-      #alt-ck a{color:#c9a14a;text-decoration:underline;text-underline-offset:2px}
+      #alt-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:640px;margin:0 auto;background:#0f1a14;color:#f0e6c8;border:1px solid #373319;border-radius:16px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.5);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+      #alt-ck p{margin:0 0 12px;color:#b4b09a}
+      #alt-ck a{color:#c9a84c;text-decoration:underline;text-underline-offset:2px}
       #alt-ck .alt-ck-b{display:flex;gap:8px;flex-wrap:wrap}
-      #alt-ck button{flex:1 1 140px;min-height:44px;border-radius:999px;border:1px solid #c9a14a;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;padding:10px 16px}
-      #alt-ck .alt-a{background:#c9a14a;color:#17110f}
-      #alt-ck .alt-r{background:transparent;color:#c9a14a}
-      #alt-ck button:focus-visible{outline:2px solid #efe6d2;outline-offset:2px}
+      #alt-ck button{flex:1 1 140px;min-height:44px;border-radius:999px;border:1px solid #c9a84c;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;padding:10px 16px}
+      #alt-ck .alt-a{background:#c9a84c;color:#060d08}
+      #alt-ck .alt-r{background:transparent;color:#c9a84c}
+      #alt-ck button:focus-visible{outline:2px solid #f0e6c8;outline-offset:2px}
     </style>
     <script>
       (function () {
@@ -101,7 +101,7 @@ const bannerCookies = (anuncios) => String.raw`
           var nav = document.querySelector("footer nav");
           if (!nav || nav.querySelector("[data-cookies]")) return;
           var a = document.createElement("a");
-          a.href = "#cookies"; a.setAttribute("data-cookies", ""); a.className = "hover:text-[#c9a14a]"; a.textContent = T.pie;
+          a.href = "#cookies"; a.setAttribute("data-cookies", ""); a.className = "hover:text-[#c9a84c]"; a.textContent = T.pie;
           a.addEventListener("click", function (e) { e.preventDefault(); mostrar(); });
           nav.appendChild(a);
         }

@@ -16,7 +16,7 @@ export default function mountTool(Tool, opts = {}) {
       >
         <a
           href={en ? "/en/" : "/"}
-          className="rounded-full border border-[#3a2e29] bg-[#211916] px-4 py-2 text-xs font-medium text-[#c9a14a] transition hover:border-[#c9a14a]"
+          className="rounded-full border border-[#373319] bg-[#0f1a14] px-4 py-2 text-xs font-medium text-[#c9a84c] transition hover:border-[#c9a84c]"
         >
           {en ? "← All tools" : "← Todas las herramientas"}
         </a>
@@ -24,7 +24,7 @@ export default function mountTool(Tool, opts = {}) {
           href={alternate}
           hrefLang={en ? "es" : "en"}
           lang={en ? "es" : "en"}
-          className="rounded-full border border-[#3a2e29] px-2.5 py-0.5 text-xs text-[#c9a14a] transition hover:border-[#c9a14a]"
+          className="rounded-full border border-[#373319] px-2.5 py-0.5 text-xs text-[#c9a84c] transition hover:border-[#c9a84c]"
         >
           {en ? "ES" : "EN"}
         </a>
